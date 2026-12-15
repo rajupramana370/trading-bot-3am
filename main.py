@@ -46,8 +46,14 @@ def validate(line: str) -> None:
         raise ValueError("the status line must be timestamped in the 3 AM hour")
     if "-19%" not in line:
         raise ValueError("the status line must admit the loss figure")
+    # The closing beat is the bot protecting the human's sleep, so
+    # both halves of it have to survive any future edit of the line.
+    if "panic" not in lowered or "alarm" not in lowered:
+        raise ValueError("the status line must keep its panic-for-the-alarm beat")
     if line[-1] not in ".!?":
         raise ValueError("the status line must end with sentence punctuation")
+    if line[-2] in ".!?":
+        raise ValueError("the status line must not end with doubled punctuation")
     line.encode("utf-8")  # raises if it cannot be written as UTF-8
 
 
